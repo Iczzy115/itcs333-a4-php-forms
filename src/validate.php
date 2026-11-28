@@ -15,7 +15,7 @@ function validate_required(string $v): bool
 function validate_email(string $v): bool
 {
     // TODO: return true when $v is a valid email address
-    return false;
+    return filter_var($v, FILTER_VALIDATE_EMAIL);
 }
 
 function validate_length(string $v, int $min, int $max): bool
