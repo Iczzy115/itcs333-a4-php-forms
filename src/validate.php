@@ -18,7 +18,7 @@ function validate_email(string $v): bool
     if(filter_var($v, FILTER_VALIDATE_EMAIL) === "")
         return true;
     else
-        return fulse;
+        return false;
 }
 
 function validate_length(string $v, int $min, int $max): bool
