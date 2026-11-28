@@ -9,7 +9,7 @@ declare(strict_types=1);
 function validate_required(string $v): bool
 {
     // TODO: return true when $v is not empty after trimming
-    return false;
+    return ($v.trim != "");
 }
 
 function validate_email(string $v): bool
@@ -21,5 +21,6 @@ function validate_email(string $v): bool
 function validate_length(string $v, int $min, int $max): bool
 {
     // TODO: return true when mb_strlen($v) is within [$min, $max]
-    return false;
+    $len = mb_strlen($v);
+    return ($len <= $max && $len >= $min);
 }
