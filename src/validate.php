@@ -15,7 +15,7 @@ function validate_required(string $v): bool
 function validate_email(string $v): bool
 {
     // TODO: return true when $v is a valid email address
-    if(filter_var($v, FILTER_VALIDATE_EMAIL) === String)
+    if(filter_var($v, FILTER_VALIDATE_EMAIL) === "")
         return true;
     else
         return fulse;
