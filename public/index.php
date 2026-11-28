@@ -19,13 +19,13 @@ $email = "";
 $message = "";
 $error = [];
 
-if($_SERVER["RQUUEST_METHOD"] === "POST"){
+if($_SERVER["REQUEST_METHOD"] === "POST"){
   $name = trim($_POST["name"] ?? "");
   $email = trim($_POST["email"] ?? "");
   $message = trim($_POST["message"] ?? "");
   if(!validate_required($name))
     $error["name"] = "name is required";
-  if(!validate_length($name, 2, 60))
+  elseif(!validate_length($name, 2, 60))
     $error["name"] = "name must be 2 to 60 in characters";
   if(!validate_email($email))
     $error["email"] = "inter a valid email";
@@ -34,7 +34,7 @@ if($_SERVER["RQUUEST_METHOD"] === "POST"){
   elseif(!validate_length($message, 10, 1000))
     $error["message"] = "message  must be 10 to 1000 in characters";
   if(empty($error)){
-    header("location: success.php, true, 303");
+    header("Location: success.php", true, 303);
     exit;
   }
 }
@@ -51,15 +51,15 @@ if($_SERVER["RQUUEST_METHOD"] === "POST"){
   <form method="post" action="index.php">
     <label>Name <input type="text" name="name" value="<?=htmlspecialchars($name, ENT_QUOTES, "UTF-8") ?>"></label><br>
     <?php if(isset($error["name"])): ?>
-      <p><?=htmlspecialchars($name, ENT_QUOTES, "UTF-8") ?></p>
+      <p><?=htmlspecialchars($error["name"], ENT_QUOTES, "UTF-8") ?></p>
     <?php endif; ?>
     <label>Email <input type="email" name="email" value="<?=htmlspecialchars($email, ENT_QUOTES, "UTF-8") ?>"></label><br>
     <?php if(isset($error["email"])): ?>
-      <p><?=htmlspecialchars($email, ENT_QUOTES, "UTF-8") ?></p>
+      <p><?=htmlspecialchars($error["email"], ENT_QUOTES, "UTF-8") ?></p>
     <?php endif; ?>
-    <label>Message <textarea name="message" value="<?=htmlspecialchars($message, ENT_QUOTES, "UTF-8") ?>"></textarea></label><br>
+    <label>Message <textarea name="message"><?=htmlspecialchars($message, ENT_QUOTES, "UTF-8") ?></textarea></label><br>
     <?php if(isset($error["message"])): ?>
-      <p><?=htmlspecialchars($message, ENT_QUOTES, "UTF-8") ?></p>
+      <p><?=htmlspecialchars($error["message"], ENT_QUOTES, "UTF-8") ?></p>
     <?php endif; ?>
     <button type="submit">Send</button>
   </form>
